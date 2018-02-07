@@ -4,17 +4,19 @@ Scoring
 
 When a validator proposes a new block, every node in the network will assign it a score based on an agreed-upon formula. At a high level, the block scoring formula looks like
 
-    score = stake / random(0,1]
+    score = validator_stake / random(0,1]
 
-where `stake` is the validator's stake, as a fraction of the total currency supply, and `random(0,1]` is a random value between 0 (exclusive) and 1 (inclusive), seeded based on a combination of the validator's address and the previous block data.
+where `validator_stake` is the validator account's fraction of the total currency supply, and `random(0,1]` is a random value between 0 (exclusive) and 1 (inclusive). The source of randomness is detailed in the [[entropy]] page.
 
-In more concrete terms, scores are computed as
+`validator_stake` can be rewritten as `validator_coins / total_supply`, and the random value can be computed as `(rand(n) + 1) / n` for some large n. This gives us
 
-    score = validator_coins / (hash(validator_address, parent_block) % supply + 1)
+    score = (validator_coins / total_supply) / ((rand(n) + 1) / n)
+          = validator_coins * n / total_supply / (rand(n) + 1)
 
-where `address` is the address of the validator who proposed the block, `stake` is the number of coins in that account`, and `supply` is the total coin supply (not counting the block reward for the proposed block). `rand` is a pseudorandom function (details TBD).
+The random integer limit, `n`, can be anything as long as it's large enough to give us a granular random function. To simplify the formula, we pick `n = total_supply`. This gives us
 
-Note that hash has a range of `(0, 1]`
+    score = validator_coins * total_supply / total_supply / (rand(total_supply) + 1)
+          = validator_coins / (rand(total_supply) + 1)
 
 ## Consolidation
 
