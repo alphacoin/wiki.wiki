@@ -6,11 +6,11 @@ When a validator proposes a new block, every node in the network will assign it 
 
     score = stake / random(0,1]
 
-where `stake` is the validator's stake as a ___.
+where `stake` is the validator's stake, as a fraction of the total currency supply, and `random(0,1]` is a random value between 0 (exclusive) and 1 (inclusive), seeded based on a combination of the validator's address and the previous block data.
 
 In more concrete terms, scores are computed as
 
-    score = validator_stake / (hash(validator_address, parent_block) % supply + 1)
+    score = validator_coins / (hash(validator_address, parent_block) % supply + 1)
 
 where `address` is the address of the validator who proposed the block, `stake` is the number of coins in that account`, and `supply` is the total coin supply (not counting the block reward for the proposed block). `rand` is a pseudorandom function (details TBD).
 
@@ -18,7 +18,7 @@ Note that hash has a range of `(0, 1]`
 
 ## Consolidation
 
-
+For a validator with a stake of `stake`, is it better to hold all coins in one account, or divide them into several accounts?
 
 # Chain scoring
 
