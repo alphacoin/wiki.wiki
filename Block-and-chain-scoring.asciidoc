@@ -8,21 +8,40 @@ When a validator proposes a new block, every node in the network will assign it 
 
 where `validator_stake` is the validator account's fraction of the total currency supply, and `random(0,1]` is a random value between 0 (exclusive) and 1 (inclusive). The source of randomness is detailed in the [[entropy|entropy]] page.
 
-`validator_stake` can be rewritten as `validator_coins / total_supply`, and the random value can be computed as `(rand(n) + 1) / n` for some large n. This gives us
+`validator_stake` can be rewritten as `validator_coins / total_supply`, and the random value can be computed as `(rand(n) + 1) / n` for some large `n`. This gives us
 
     score = (validator_coins / total_supply) / ((rand(n) + 1) / n)
           = validator_coins * n / total_supply / (rand(n) + 1)
 
-The random integer limit, `n`, can be anything as long as it's large enough to give us a granular random function. To simplify the formula, we pick `n = total_supply`. This gives us
+The random integer limit, `n`, can be anything as long as it's large enough to give us a granular random function. To simplify the formula, we pick `n = total_supply`. After simplifying, we get
 
-    score = validator_coins * total_supply / total_supply / (rand(total_supply) + 1)
-          = validator_coins / (rand(total_supply) + 1)
+    score = validator_coins / (rand(total_supply) + 1)
 
 ## Incentive to consolidate
 
-An interesting quality of this scoring formula is that it gives a slight
+Consider a validator who holds a stake of `stake` in a single account. In a given block round where the highest score among the rest of the network is `other_score`, the probability that this validator will win is
 
-For a validator with a stake of `stake`, is it better to hold all coins in one account, or divide them into several accounts?
+    P(win) = P(validator_score > other_score)
+           = P(stake / random(0,1] > other_score)
+           = P(random(0,1] < stake / other_score)
+           = stake / other_score
+
+Now, let's consider how this would change if the validator split their stake into two accounts, `a` and `b`, each with a stake of `stake / 2`. Their probability of winning then becomes
+
+    P(win) = P(a_win | b_win)
+           = P(stake / 2 / random_a(0,1] > other_score | stake / 2 / random_b(0,1] > other_score)
+           = P(random_a(0,1] < stake / 2 / other_score | random_b(0,1] < stake / 2 / other_score)
+           = P(random_a(0,1] < stake / 2 / other_score) + P(random_b(0,1] < stake / 2 / other_score)
+             - P(random_a(0,1] < stake / 2 / other_score & random_b(0,1] < stake / 2 / other_score)
+
+Note that `random_a` and `random_b` here are independent, and for independent events, `P(a & b) = P(a) * P(b)`. Applying this rule, we get
+
+    P_win = P(random_a(0,1] < stake / 2 / other_score) + P(random_b(0,1] < stake / 2 / other_score)
+            - P(random_a(0,1] < stake / 2 / other_score) * P(random_b(0,1] < stake / 2 / other_score)
+          = stake / 2 / other_score + stake / 2 / other_score - (stake / 2 / other_score) * (stake / 2 / other_score)
+          = stake / other_score - stake^2 / other_score^2 / 4
+
+which is less than the probability with one consolidated account (`stake / other_score`), implying that consolidation is advantageous. Intuitively, we can think of this `stake^2 / other_score^2 / 4` term as a penalty for having our two accounts compete with one another.
 
 # Chain scoring
 
