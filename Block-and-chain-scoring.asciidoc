@@ -36,10 +36,10 @@ Now, let's consider how this would change if the validator split their stake int
 
 Note that `random_a` and `random_b` here are independent, and for independent events, `P(a & b) = P(a) * P(b)`. Applying this rule, we get
 
-    P_win = P(random_a(0,1] < stake / 2 / target) + P(random_b(0,1] < stake / 2 / target)
-            - P(random_a(0,1] < stake / 2 / target) * P(random_b(0,1] < stake / 2 / target)
-          = stake / 2 / target + stake / 2 / target - (stake / 2 / target) * (stake / 2 / target)
-          = stake / target - stake^2 / target^2 / 4
+    P(win) = P(random_a(0,1] < stake / 2 / target) + P(random_b(0,1] < stake / 2 / target)
+             - P(random_a(0,1] < stake / 2 / target) * P(random_b(0,1] < stake / 2 / target)
+           = stake / 2 / target + stake / 2 / target - (stake / 2 / target) * (stake / 2 / target)
+           = stake / target - stake^2 / target^2 / 4
 
 which is less than the probability with one consolidated account (`stake / target`), implying that consolidation is advantageous. Intuitively, we can think of this `stake^2 / target^2 / 4` term as a penalty for having our two accounts compete with one another.
 
