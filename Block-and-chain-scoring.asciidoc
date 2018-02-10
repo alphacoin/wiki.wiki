@@ -19,29 +19,29 @@ The random integer limit, `n`, can be anything as long as it's large enough to g
 
 ## Incentive to consolidate
 
-Consider a validator who holds a stake of `stake` in a single account. In a given block round where the highest score among the rest of the network is `other_score`, the probability that this validator will win is
+Consider a validator who holds a stake of `stake` in a single account. In a given block round where the highest score among the rest of the network is `target`, the probability that this validator will win is
 
-    P(win) = P(validator_score > other_score)
-           = P(stake / random(0,1] > other_score)
-           = P(random(0,1] < stake / other_score)
-           = stake / other_score
+    P(win) = P(validator_score > target)
+           = P(stake / random(0,1] > target)
+           = P(random(0,1] < stake / target)
+           = stake / target
 
 Now, let's consider how this would change if the validator split their stake into two accounts, `a` and `b`, each with a stake of `stake / 2`. Their probability of winning then becomes
 
     P(win) = P(a_win | b_win)
-           = P(stake / 2 / random_a(0,1] > other_score | stake / 2 / random_b(0,1] > other_score)
-           = P(random_a(0,1] < stake / 2 / other_score | random_b(0,1] < stake / 2 / other_score)
-           = P(random_a(0,1] < stake / 2 / other_score) + P(random_b(0,1] < stake / 2 / other_score)
-             - P(random_a(0,1] < stake / 2 / other_score & random_b(0,1] < stake / 2 / other_score)
+           = P(stake / 2 / random_a(0,1] > target | stake / 2 / random_b(0,1] > target)
+           = P(random_a(0,1] < stake / 2 / target | random_b(0,1] < stake / 2 / target)
+           = P(random_a(0,1] < stake / 2 / target) + P(random_b(0,1] < stake / 2 / target)
+             - P(random_a(0,1] < stake / 2 / target & random_b(0,1] < stake / 2 / target)
 
 Note that `random_a` and `random_b` here are independent, and for independent events, `P(a & b) = P(a) * P(b)`. Applying this rule, we get
 
-    P_win = P(random_a(0,1] < stake / 2 / other_score) + P(random_b(0,1] < stake / 2 / other_score)
-            - P(random_a(0,1] < stake / 2 / other_score) * P(random_b(0,1] < stake / 2 / other_score)
-          = stake / 2 / other_score + stake / 2 / other_score - (stake / 2 / other_score) * (stake / 2 / other_score)
-          = stake / other_score - stake^2 / other_score^2 / 4
+    P_win = P(random_a(0,1] < stake / 2 / target) + P(random_b(0,1] < stake / 2 / target)
+            - P(random_a(0,1] < stake / 2 / target) * P(random_b(0,1] < stake / 2 / target)
+          = stake / 2 / target + stake / 2 / target - (stake / 2 / target) * (stake / 2 / target)
+          = stake / target - stake^2 / target^2 / 4
 
-which is less than the probability with one consolidated account (`stake / other_score`), implying that consolidation is advantageous. Intuitively, we can think of this `stake^2 / other_score^2 / 4` term as a penalty for having our two accounts compete with one another.
+which is less than the probability with one consolidated account (`stake / target`), implying that consolidation is advantageous. Intuitively, we can think of this `stake^2 / target^2 / 4` term as a penalty for having our two accounts compete with one another.
 
 # Chain scoring
 
