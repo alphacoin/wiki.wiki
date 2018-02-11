@@ -34,12 +34,12 @@ Now, let's consider how this would change if the validator split their stake int
 
 Applying De Morgan's law, this becomes
 
-    P(win) = P(!(random_a(0,1] !< stake / 2 / target & random_b(0,1] !< stake / 2 / target))
-           = 1 - P(random_a(0,1] !< stake / 2 / target & random_b(0,1] !< stake / 2 / target)
+    P(win) = P(!(!(random_a(0,1] < stake / 2 / target) & !(random_b(0,1] < stake / 2 / target)))
+           = 1 - P(!(random_a(0,1] < stake / 2 / target) & !(random_b(0,1] < stake / 2 / target))
 
 Note that `random_a` and `random_b` here are independent, and for independent events, `P(a & b) = P(a) * P(b)`. Applying this rule, we get
 
-    P(win) = 1 - P(random_a(0,1] !< stake / 2 / target) * P(random_b(0,1] !< stake / 2 / target)
+    P(win) = 1 - P(!(random_a(0,1] < stake / 2 / target)) * P(!(random_b(0,1] < stake / 2 / target))
            = 1 - (1 - P(random_a(0,1] < stake / 2 / target)) * (1 - P(random_b(0,1] < stake / 2 / target))
 
 And `P(random(0,1] < x)` is just `x`, so we have
