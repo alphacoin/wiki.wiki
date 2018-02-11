@@ -24,7 +24,10 @@ Consider a validator who holds a stake of `stake` in a single account. In a give
     P(win) = P(validator_score > target)
            = P(stake / random(0,1] > target)
            = P(random(0,1] < stake / target)
-           = stake / target
+
+In general `P(random(0,1] < x) = min(x, 1)`, but for the sake of brevity I'll assume `stake <= target`, which makes the `min` unnecessary. Thus we have
+
+    P(win) = stake / target
 
 Now, let's consider how this would change if the validator split their stake into two accounts, `a` and `b`, each with a stake of `stake / 2`. Their probability of winning then becomes
 
