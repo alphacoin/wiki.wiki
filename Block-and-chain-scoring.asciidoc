@@ -45,7 +45,6 @@ Note that `random_a` and `random_b` here are independent, and for independent ev
 And `P(random(0,1] < x)` is just `x`, so we have
 
     P(win) = 1 - (1 - stake / 2 / target) * (1 - stake / 2 / target)
-           = stake / target - (stake / 2 / target)^2
            = stake / target - stake^2 / target^2 / 4
 
 which is less than the probability with one consolidated account (`stake / target`), implying that consolidation is advantageous.
