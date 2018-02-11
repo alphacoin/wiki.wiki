@@ -1,1 +1,1 @@
-Welcome to the wiki wiki!
+Welcome to the Alphacoin wiki! See the navigation on the right.
