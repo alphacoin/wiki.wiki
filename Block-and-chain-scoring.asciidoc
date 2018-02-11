@@ -31,17 +31,31 @@ Now, let's consider how this would change if the validator split their stake int
     P(win) = P(a_win | b_win)
            = P(stake / 2 / random_a(0,1] > target | stake / 2 / random_b(0,1] > target)
            = P(random_a(0,1] < stake / 2 / target | random_b(0,1] < stake / 2 / target)
-           = P(random_a(0,1] < stake / 2 / target) + P(random_b(0,1] < stake / 2 / target)
-             - P(random_a(0,1] < stake / 2 / target & random_b(0,1] < stake / 2 / target)
+
+Applying De Morgan's law, this becomes
+
+    P(win) = P(!(random_a(0,1] !< stake / 2 / target & random_b(0,1] !< stake / 2 / target))
+           = 1 - P(random_a(0,1] !< stake / 2 / target & random_b(0,1] !< stake / 2 / target)
 
 Note that `random_a` and `random_b` here are independent, and for independent events, `P(a & b) = P(a) * P(b)`. Applying this rule, we get
 
-    P(win) = P(random_a(0,1] < stake / 2 / target) + P(random_b(0,1] < stake / 2 / target)
-             - P(random_a(0,1] < stake / 2 / target) * P(random_b(0,1] < stake / 2 / target)
-           = stake / 2 / target + stake / 2 / target - (stake / 2 / target) * (stake / 2 / target)
+    P(win) = 1 - P(random_a(0,1] !< stake / 2 / target) * P(random_b(0,1] !< stake / 2 / target)
+           = 1 - (1 - P(random_a(0,1] < stake / 2 / target)) * (1 - P(random_b(0,1] < stake / 2 / target))
+
+And `P(random(0,1] < x)` is just `x`, so we have
+
+    P(win) = 1 - (1 - stake / 2 / target) * (1 - stake / 2 / target)
+           = stake / target - (stake / 2 / target)^2
            = stake / target - stake^2 / target^2 / 4
 
-which is less than the probability with one consolidated account (`stake / target`), implying that consolidation is advantageous. Intuitively, we can think of this `stake^2 / target^2 / 4` term as a penalty for having our two accounts compete with one another.
+which is less than the probability with one consolidated account (`stake / target`), implying that consolidation is advantageous.
+
+Intuitively, we can think of this `stake^2 / target^2 / 4` term as a penalty for having our two accounts compete with one another. If both of our accounts beat the target score, we still receive only one block reward.
+
+How significant is the penalty? The percent that `P(win)` decreases is
+
+    penalty = stake^2 / target^2 / 4 / (stake / target)
+            = stake / target / 4
 
 # Chain scoring
 
