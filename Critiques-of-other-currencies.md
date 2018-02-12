@@ -13,6 +13,6 @@ Some members of the Etereum community have at least been thinking about scalabil
 
 # EOS
 
-Block creation is a serial process with EOS's [delegated proof of stake|https://steemit.com/dpos/@dantheman/dpos-consensus-algorithm-this-missing-white-paper] scheme, so while it may perform a bit better than other serial blockchains, it will hit a hard ceiling at some point.
+Block creation is a serial process with EOS's [[delegated proof of stake|https://steemit.com/dpos/@dantheman/dpos-consensus-algorithm-this-missing-white-paper]] scheme, so while it may perform a bit better than other serial blockchains, it will hit a hard ceiling at some point.
 
 # iota
