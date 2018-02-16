@@ -1,6 +1,6 @@
 # Bitcoin
 
-Lightning network
+Bitcoin Cash can support about 62 average-sized transactions per second.
 
 
 # Ethereum
