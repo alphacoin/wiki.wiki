@@ -7,7 +7,7 @@ When a validator proposes a new block, every node in the network will assign it 
 
     score = validator_stake / random(0,1]
 
-where `validator_stake` is the validator account's fraction of the total currency supply, and `random(0,1]` is a random value between 0 (exclusive) and 1 (inclusive). The source of randomness is detailed in the [[entropy|entropy]] page.
+where `validator_stake` is the validator account's fraction of the total currency supply, and `random(0,1]` is a random value between 0 (exclusive) and 1 (inclusive). The source of randomness is detailed in the [[entropy]] page.
 
 `validator_stake` can be rewritten as `validator_coins / total_supply`, and the random value can be computed as `(rand(n) + 1) / n` for some large `n`. This gives us
 
@@ -71,4 +71,4 @@ Why the median? It's simple, fast to compute (see quickselect), and doesn't give
 
 # Checkpoints
 
-Alphacoin has no regular checkpoints, but there will be a one-time checkpoint after the ICO completion, and possibly other one-time checkpoints in exceptional cases. See the [[checkpoints|checkpoints]] article for more details.
+Alphacoin has no regular checkpoints, but there will be a one-time checkpoint after the ICO completion, and possibly other one-time checkpoints in exceptional cases. See the [[checkpoints]] article for more details.
