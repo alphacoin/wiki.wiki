@@ -5,7 +5,7 @@ Bitcoin Cash can support about 62 average-sized transactions per second.
 
 # Ethereum
 
-Some members of the Etereum community have at least been thinking about scalability; see their [[sharding FAQ|https://github.com/ethereum/wiki/wiki/Sharding-FAQ]]. As far as I can tell though, they don't have a real solution, let alone a migration plan or timeline. The sharding FAQ doesn't address the key questions raised in [[other sharding schemes]].
+Some members of the Etereum community have at least been thinking about scalability; see their [[sharding FAQ|https://github.com/ethereum/wiki/wiki/Sharding-FAQ]]. As far as I can tell though, they don't have a real solution, let alone a migration plan or timeline. The sharding FAQ doesn't address the key questions raised in [[sharding challenges]].
 
 
 # Cardano
@@ -19,7 +19,7 @@ With traditional distributed storage systems, we shard on keys. Within each shar
 Google's Spanner and Bigtable (indirectly, through Chubby) use Paxos for consensus. Other systems like CockroachDB 
 use Raft. Paxos assumes trust in all processors, but what if we instead used [[Byzantine Paxos|https://en.wikipedia.org/wiki/Paxos_(computer_science)#Byzantine_Paxos]]?
 
-The problem is that such a system could only tolerate a minority of malicious processors *in each shard*. This is discussed in more depth in [[other sharding schemes]].
+The problem is that such a system could only tolerate a minority of malicious processors *in each shard*. This is discussed in more depth in [[sharding challenges]].
 
 > It is trivial to elect multiple quorums concurrently and partition transactions to different quorums.
 
