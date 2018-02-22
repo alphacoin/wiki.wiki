@@ -1,6 +1,8 @@
 # Bitcoin
 
-Bitcoin Cash can support about 62 average-sized transactions per second.
+Bitcoin can only support about 3 average-sized transactions per second. Bitcoin Cash increases this 8x with its larger block size. The block size could be increased further, but only up to a point.
+
+The Lightning Network can also help, by combining a sequence of transactions between the same two entities into just two on-chain transactions.
 
 
 # Ethereum
