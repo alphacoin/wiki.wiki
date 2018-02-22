@@ -1,0 +1,9 @@
+# Will Alphacoin be too centralized?
+
+Alphacoin is likely have a small number of full nodes compared to lower-volume systems like Bitcoin. However, Alphacoin's security model only relies on having access to a single well-behaved full node. This well-behaved node will inform us about the highest-scoring blockchain. Other nodes could try to censor the highest-scoring chain while promoting a malicious fork, but their forks would be ignored because they wouldn't score as highly as the main chain. See [[block and chain scoring]] for details.
+
+The main concern that has been raised regarding low node counts is that [[Sybil attacks|https://en.wikipedia.org/wiki/Sybil_attack]] become more feasible. An attacker could flood the network with many malicious nodes, and if your node connects to 10 random nodes from the network, you might happen to get 100% malicious nodes.
+
+There are a couple simple solutions. First, you could hardcode the address of a node that you trust, such as the Alphacoin Foundation's node. If you don't want to trust any single entity, you can pick several semi-trusted entities. As long as any one of those hardcoded nodes is honest and well-connected, you'll receive the real (highest-scoring) blockchain data. If those preferred entities become unreachable, then you should consider new chains suspicious, and not consider their transactions confirmed until you are able to sync with your preferred entities.
+
+Second, you can examine block scores to judge whether you're receiving the winning chain data or a lesser fork. If the median block score in general is 0.8, and the median score for the last 100 blocks suddenly drops to 0.2, then it's very likely that you're seeing a lesser fork. It's not necessarily due to a Sigil attack -- it could be an Internet partition, for example, especially if your node runs like Australia -- but in any case, you should not consider any transactions confirmed until block scores return to normal.
