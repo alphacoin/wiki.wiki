@@ -9,7 +9,7 @@ Grinding attacks are practical only insofar as the entropy stream is predictable
 If these "misses" are not happening frequently enough to mitigate grinding attacks, the minimum account age can be increased. If it's already high, the Alphacoin Foundation or other benevolent actors can always help contribute true entropy by occasionally skipping blocks at random.
 
 
-### Entropy takeover
+## Entropy takeover attacks
 
 Consider the binary tree of possible entropy states. Each node in this tree has two parents, corresponding to
 
