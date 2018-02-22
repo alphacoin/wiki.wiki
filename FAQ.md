@@ -1,6 +1,6 @@
 # Will Alphacoin be too centralized?
 
-Alphacoin is likely have a small number of full nodes compared to lower-volume systems like Bitcoin. However, Alphacoin's security model only relies on having access to a single well-behaved full node. This well-behaved node will inform us about the highest-scoring blockchain. Other nodes could try to censor the highest-scoring chain while promoting a malicious fork, but their forks would be ignored because they wouldn't score as highly as the main chain. See [[block and chain scoring]] for details.
+Alphacoin is likely have a small number of full nodes compared to lower-volume systems like Bitcoin. However, Alphacoin's security model only relies on having access to a single well-behaved full node. This well-behaved node will inform us about the highest-scoring blockchain. Other nodes could try to censor the highest-scoring chain while promoting a malicious fork, but their forks would be ignored because they wouldn't score as highly as the main chain. See [[proof of stake]] for details.
 
 The main concern that has been raised regarding low node counts is that [[Sybil attacks|https://en.wikipedia.org/wiki/Sybil_attack]] become more feasible. An attacker could flood the network with many malicious nodes, and if your node connects to 10 random nodes from the network, you might happen to get 100% malicious nodes.
 
