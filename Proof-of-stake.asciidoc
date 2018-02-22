@@ -71,4 +71,4 @@ Why the median? It's simple, fast to compute (see quickselect), and doesn't give
 
 # Checkpoints
 
-Alphacoin has no regular checkpoints, but there will be a one-time checkpoint after the ICO completion, and possibly other one-time checkpoints in exceptional cases. See the [[checkpoints]] article for more details.
+Alphacoin has no regular checkpoints, but there will be a one-time checkpoint after the ICO completion, and possibly other one-time checkpoints in exceptional cases. See the [[checkpoints|checkpoints]] article for more details.
