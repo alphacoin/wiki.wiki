@@ -1,9 +1,0 @@
-# Entropy
-
-# hash
-
-### Entropy takeover
-
-Consider the binary tree of possible entropy states. Each node in this tree has two parents, corresponding to
-
-Now, suppose that an attacker controls _.
