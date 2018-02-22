@@ -1,0 +1,11 @@
+A checkpoint is a block whose validity is considered indisputable. If a block on a different fork outscores the checkpoint, clients will still consider the checkpoint valid and the other block invalid.
+
+Alphacoin has no need for regular checkpoints, but there are a few exceptional cases where a manual checkpoint will be needed. First, the genesis transaction should be regarded as a checkpoint. If someone broadcasts a chain with an initial block other than the genesis transaction, their chain will be considered invalid.
+
+Second, there will be a unique circumstance during the ICO period where a single party, the Alphacoin Foundation, will hold a majority stake. In an [[interview|https://www.youtube.com/watch?v=jE_elgnIw3M]], Greg Maxwell alludes to the idea that the Foundation, or an attacker who compromised its private key, could create a fork with a superior score by going all the way back to the genesis transaction. This concern is easily addressed with a one-time checkpoint. Once the ICO finishes, no single entity will hold a majority stake, and updating the checkpoint to any post-ICO block will make this attack impossible.
+
+Finally, if one of the ciphers that Alphacoin's security depends on becomes compromised, users will be urged to migrate to new accounts with a stronger cipher. After most users have migrated their accounts, the checkpoint should be updated to a recent block. Otherwise, an attacker could execute a successful 51% attack by compromising 51% of the old, vulnerable accounts and creating a long fork which goes back to a state where those accounts were not yet migrated.
+
+Since checkpoints will be exceptionally rare, there is no need to communicate them in the protocol. Instead, the current checkpoint should be considered part of the Alphacoin specification, and should be hardcoded in all clients which comply with the specification.
+
+In those exceptional events where the checkpoint needs to be updated, the transition should be easy. Unless an immanent successful attack is likely, e.g. if a critical vulnerability was suddenly discovered in a widely used cipher, clients will not need to coordinate a simultaneous update; they can each perform the update a convenient time.
