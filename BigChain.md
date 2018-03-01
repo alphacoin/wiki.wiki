@@ -1,0 +1,1 @@
+BigChain is the name of Alphacoin's blockchain structure.
