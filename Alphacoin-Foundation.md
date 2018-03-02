@@ -11,3 +11,6 @@ For most individuals and small businesses, running a full node will not be pract
 # Censorship-free block generation
 
 As with any blockchain, it is possible that block generators may attempt to censor certain "blacklisted" accounts, either due to government coercion or private interests. Luckily, it only takes one "good" block generator to thwart a censorship attempt. As long as it remains legally feasible, the Foundation will generate blocks wherein transactions will be included or excluded based on fees alone.
+
+
+# Events
