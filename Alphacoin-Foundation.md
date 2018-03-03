@@ -21,7 +21,7 @@ As with any blockchain, it is possible that block generators may attempt to cens
 
 # Recommending parameters
 
-Parameters such as the block interval are determined by vote, and major block generators are likely to vote based on what their own infrastructure can handle. Stakers who [[delegate|delegation]] their stake are still entitled to vote, but since they don't run their own block generation infrastructure, they will likely vote for parameters that they believe are healthy for the network in general. The Foundation will recommend such parameters.
+Parameters such as the block interval are determined by vote, and major block generators are likely to vote based on what their own infrastructure can handle. Stakers who [[delegate|block delegation]] their stake are still entitled to vote, but since they don't run their own block generation infrastructure, they will likely vote for parameters that they believe are healthy for the network in general. The Foundation will recommend such parameters.
 
 
 # Evil monkey
