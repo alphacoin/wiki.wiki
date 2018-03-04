@@ -17,6 +17,4 @@ This should not cause any problems as long as there is at least one well-behaved
 
 # Security
 
-[[proof of work]]
-
-uncoordinated majority model
+Alphacoin's blockchain is based on [[proof of stake]], so creating an arbitrary-length fork to outscore the main blockchain would require a coordinated majority of stake power.
