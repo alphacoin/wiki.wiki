@@ -1,4 +1,4 @@
-# Is proof of stake really beneficial?
+# Proof of stake isn't actually more efficient
 
 The idea has been posited, notably by [[Paul Sztorc|http://www.truthcoin.info/blog/pow-cheapest/?q=1]], that marginal costs always approach marginal revenue. So in a proof of stake system with a block reward of $X, users will somehow (perhaps with grinding attacks) expend an average of approximately $X per block in attempts to influence the block reward.
 
@@ -13,13 +13,20 @@ So in a grinding attack, an attacker would need to acquire multiple addresses co
 Alphacoin's minimum account age is currently TBD pending some analysis work, but rest assured that it will be chosen in such a way as to ensure that grinding attacks have negative expected value. This means that block rewards will normally go to random stakeholders rather than grinders.
 
 
+# Low node counts mean too much centralization risk
 
-# Will Alphacoin be too centralized?
+Alphacoin is likely have a small number of full nodes compared to lower-volume systems like Bitcoin. Although many members of the Bitcoin community seem to think that a high node count is important, there really isn't a good justification for it. Let's consider some of the arguments for high node counts:
 
-Alphacoin is likely have a small number of full nodes compared to lower-volume systems like Bitcoin. However, Alphacoin's security model only relies on having access to a single well-behaved full node. This well-behaved node will inform us about the highest-scoring blockchain. Other nodes could try to censor the highest-scoring chain while promoting a malicious fork, but their forks would be ignored because they wouldn't score as highly as the main chain. See [[proof of stake]] for details.
+> A higher node count increases the difficulty of eclipse or Sybil attacks.
 
-The main concern that has been raised regarding low node counts is that [[Sybil attacks|https://en.wikipedia.org/wiki/Sybil_attack]] become more feasible. An attacker could flood the network with many malicious nodes, and if your node connects to 10 random nodes from the network, you might happen to get 100% malicious nodes.
+Relying on network size is a very weak defense anyway; an attacker can create as many nodes as they want. We could try to connect to peers with a diverse range of IPs, as the Bitcoin client does, but an attacker who has tapped into the cable outside my home can impersonate as many IPs as they like. See [[eclipse or Sybil attacks]] which describes some better defense strategies.
 
-There are a couple simple solutions. First, you could hardcode the address of a node that you trust, such as the Alphacoin Foundation's node. If you don't want to trust any single entity, you can pick several semi-trusted entities. As long as any one of those hardcoded nodes is honest and well-connected, you'll receive the real (highest-scoring) blockchain data. If those preferred entities become unreachable, then you should consider new chains suspicious, and not consider their transactions confirmed until you are able to sync with your preferred entities.
+> Centralization makes 51% attacks more practical
 
-Second, you can examine block scores to judge whether you're receiving the winning chain data or a lesser fork. If the median block score in general is 0.8, and the median score for the last 100 blocks suddenly drops to 0.2, then it's very likely that you're seeing a lesser fork. It's not necessarily due to a Sigil attack -- it could be an Internet partition, for example, especially if your node runs like Australia -- but in any case, you should not consider any transactions confirmed until block scores return to normal.
+Thanks to the [[block delegation]] mechanic, a 51% attack would require the participation of a majority of stakeholders, not just a majority of block producers.
+
+> Centralized networks can sensor certain actors
+
+Individual block producers may refuse to include transactions from certain blacklisted accounts, possibly for legal reasons. However, such censorship is futile as long as there is a single block producer willing to include the blacklisted accounts.
+
+> Keeping miners honest.
