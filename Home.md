@@ -8,7 +8,7 @@ Digital currencies have the potential to revolutionize commerce, but existing bl
 
 A lot of altcoins promise scalability, but most of their designs fall short. Often the claim is made that a currency will be sharded or otherwise made more scalable in the future, but the designers underestimate the difficulty. See [[sharding challenges]] and [[critiques of other currencies]].
 
-Alphacoin was designed to scale from the start. Its sharded blockchain design, named [[BigChain]], can support millions of transactions per second.
+Alphacoin was designed to scale from the start. Its sharded blockchain design, named [[BigChain]], can support millions of transactions per second, with unlimited cross-shard communication.
 
 So what's the catch? The caveat is that as transaction volume grows, verifying transactions and generating blocks will require a cluster of several machines, which will only be cost-effective for a handful of large entities. As a result, the number of verifier nodes will be low compared to e.g. Bitcoin full nodes.
 
