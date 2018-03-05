@@ -1,6 +1,9 @@
 Other sharding schemes tend to run into two major challenges: single-shard takeover attacks and scalable, reliable cross-shard communication.
 
 
+# Validator preparation
+
+
 # Single-shard takeover
 
 
