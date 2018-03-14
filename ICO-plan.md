@@ -11,8 +11,6 @@ Alphacoin's initial coins will be distributed as follows:
 
 The ICO will be year-long process. Every month, 6% of coins will be auctioned. It will be a reverse Dutch style auction, so each participant is incentivized to bid the maximum that they are willing to pay, and the amount that they end up paying may be lower.
 
-In order to comply with SEC regulations, only accredited investors will be able to participate in the ICO.
-
 
 # Reserve fund
 
