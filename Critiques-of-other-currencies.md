@@ -11,9 +11,9 @@ And that's assuming that the average transaction size stays constant. In reality
 
 As far as I know, Ethereum is the only community with a plausible plan for sharding, but it comes with some undesirable security and availability tradeoffs. Casper's notion of finality is convenient, but if 34% of collators are unavailable due to a DOS attack or network partition, no collations can be finalized and no cross-shard communication is possible.
 
-Further, if 34% of collators on any shard coordinate, they can potentially double spend by promoting collation which conflicts with a finalized collation. The 34% of coordinators who signed two conflicting collations would be penalized, but the attack can still be profitable since there is no limit to the potential rewards from double spending.
+Further, if 34% of collators on any shard coordinate, they can potentially double spend by promoting a collation which conflicts with a finalized collation. The 34% of coordinators who signed two conflicting collations would have their deposits slashed, but the attack can still be profitable since there is no concrete limit to the rewards from double spending.
 
-Coordinating a 34% attack may be difficult, since collators are shuffled between shards. But depending on the number of collators per shard, a group of attackers who control about 25% of validators may end up with 34% on a collation after waiting a while.
+Coordinating a 34% attack may be difficult, since collators are shuffled between shards, but attacks with substantially less than 34% may be plausible due to sampling error. An attacker who has coordinated with about 25% of collators may end up with 34% on a single collation after waiting a while. 25% is a rough estimate; the extent of sampling error will depend on the number of collators per shard, which is not specified, so we will have to wait and see how many collators participate.
 
 Separately, Ethereum also made the mistake of not counting uncle block toward the difficulty of the main chain, according to [Kiayias et al](https://eprint.iacr.org/2015/1019.pdf), which makes it somewhat vulnerable to proof of work attacks. Based on the model presented by [Gervais et al](https://eprint.iacr.org/2016/555.pdf), an attacker with about 34% of hash power may be able to outcompete the honest network, which would let them double spend with arbitrary length forks.
 
@@ -41,9 +41,11 @@ ___.
 
 # EOS
 
-Block creation is a serial process with EOS's [[delegated proof of stake|https://steemit.com/dpos/@dantheman/dpos-consensus-algorithm-this-missing-white-paper]] scheme, so while it may perform a bit better than other serial blockchains, it will hit a hard ceiling at some point.
+Block creation is a serial process with EOS's [[delegated proof of stake|https://steemit.com/dpos/@dantheman/dpos-consensus-algorithm-this-missing-white-paper]] scheme, so while it may perform a bit better than other serial blockchains, it will hit a hard ceiling sooner or later.
 
 
 # iota
 
-___.
+The iota network has a very low hash rate, so if the coordinator is ever shut down, hash power will not be a significant barrier to double spend attacks. An attacker with a few GPUs can easily generate more transactions than the rest of the network.
+
+Defenders argue that an attacker would need many peers in order to successfully promote their own subtangle to the network. While this is true, it's not very reassuring. There is no significant economic barrier to acquiring a large number of peers; the only significant obstacle is social engineering, and social engineering at scale is very much possible. Consider all the fake Twitter personas which have gained real (human) followings.
