@@ -1,13 +1,21 @@
 # Bitcoin
 
-Bitcoin can only support about 3 average-sized transactions per second. Bitcoin Cash increases this 8x with its larger block size. The block size could be increased further, but only up to a point.
+With its current blocksize, Bitcoin can only support about 3 average-sized transactions per second. If everybody started using Bitcoin today, there would be just enough capacity for each person to create one on-chain transaction every 74 years.
 
-The Lightning Network can also help, by combining a sequence of transactions between the same two entities into just two on-chain transactions.
+The Lightning Network will help, at the cost of complicating the user experience, but it won't ultimately solve the scalability problem. Opening and closing a channel requires two on-chain transactions, so even if the block size is drastically increased, settling will be rare and expensive. It remains to be seen how often users will want to settle, but even with only one settlement per month, the block size would need to increase to about 1.8gb to accommodate users.
+
+And that's assuming that the average transaction size stays constant. In reality, it will increase significantly when Bitcoin transitions from ECDSA to a post-quantum signing scheme. The most practical scheme currently known is XMSS, which has signature sizes of around 2 kilobytes depending on the parameters, compared to ~100 bytes for ECDSA.
 
 
 # Ethereum
 
-Some members of the Etereum community have at least been thinking about scalability; see their [[sharding FAQ|https://github.com/ethereum/wiki/wiki/Sharding-FAQ]]. As far as I can tell though, they don't have a real solution, let alone a migration plan or timeline. The sharding FAQ doesn't address the key questions raised in [[sharding challenges]].
+As far as I know, Ethereum is the only community with a plausible plan for sharding, but it comes with some undesirable security and availability tradeoffs. Casper's notion of finality is convenient, but if 34% of collators are unavailable due to a DOS attack or network partition, no collations can be finalized and no cross-shard communication is possible.
+
+Further, if 34% of collators on any shard coordinate, they can potentially double spend by promoting collation which conflicts with a finalized collation. The 34% of coordinators who signed two conflicting collations would be penalized, but the attack can still be profitable since there is no limit to the potential rewards from double spending.
+
+Coordinating a 34% attack may be difficult, since collators are shuffled between shards. But depending on the number of collators per shard, a group of attackers who control about 25% of validators may end up with 34% on a collation after waiting a while.
+
+Separately, Ethereum also made the mistake of not counting uncle block toward the difficulty of the main chain, according to [Kiayias et al](https://eprint.iacr.org/2015/1019.pdf), which makes it somewhat vulnerable to proof of work attacks. Based on the model presented by [Gervais et al](https://eprint.iacr.org/2016/555.pdf), an attacker with about 34% of hash power may be able to outcompete the honest network, which would let them double spend with arbitrary length forks.
 
 
 # Cardano
