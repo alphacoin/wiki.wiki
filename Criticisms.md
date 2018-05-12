@@ -19,7 +19,7 @@ Alphacoin is likely have a small number of full nodes compared to lower-volume s
 
 > A higher node count increases the difficulty of eclipse or Sybil attacks.
 
-Relying on network size is a very weak defense anyway; an attacker can create as many nodes as they want. We could try to connect to peers with a diverse range of IPs, as the Bitcoin client does, but an attacker who has tapped into the cable outside my home can impersonate as many IPs as they like. See [[eclipse or Sybil attacks]] which describes some better defense strategies.
+Relying on network size is a very weak defense anyway; an attacker can create as many nodes as they want. We could try to connect to peers with a diverse range of IPs, as the Bitcoin client does, but an attacker who has tapped into the cable outside my home can impersonate as many IPs as they like. See [[Eclipse and Sybil attacks]] which describes some better defense strategies.
 
 > Centralization makes 51% attacks more practical
 
@@ -29,4 +29,6 @@ Thanks to the [[block delegation]] mechanic, a 51% attack would require the part
 
 Individual block producers may refuse to include transactions from certain blacklisted accounts, possibly for legal reasons. However, such censorship is futile as long as there is a single block producer willing to include the blacklisted accounts.
 
-> Keeping miners honest.
+> A large, diverse set of full nodes keeps miners honest
+
+First, miners have an incentive to keep one another honest. Olivier Janssens [argues this point|https://medium.com/@olivierjanss/why-non-mining-full-nodes-are-a-terrible-idea-ad3c49f7a7b6] effectively. Furthermore, the running a full node is not helpful in and of itself; the node must have some political power in order for its validation decisions to have any effect. Political power is mainly held by large actors, such as exchanges and CoinMarketCap. These large actors can easily justify the cost of running a full node, whether it involves one server or a cluster of servers.
