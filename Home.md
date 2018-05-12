@@ -8,11 +8,11 @@ Alphacoin's raison d'être is scalability. Digital currencies have the potential
 
 Alphacoin's network can scale with no practical limits. Its sharded blockchain design, named [[BigChain]], can support millions of transactions per second, with unlimited cross-shard communication. Other crytpocurrencies tend to claim scalability, but fall short in reality; see [[critiques of other currencies]].
 
-Alphacoin also has best-in-class security. Alphacoin makes no assumptions about network security; eclipse attacks can be detected by examining block scores. See [[eclipse and Sybil attacks]] for details.
+Alphacoin also has best-in-class security. Alphacoin makes no assumptions about network security; eclipse attacks can be detected by examining block scores. See [[Eclipse and Sybil attacks]] for details.
 
-So what's the catch? The caveat is that as transaction volume grows, verifying transactions and generating blocks will require a cluster of several machines, which will only be cost-effective for a handful of large entities. As a result, the number of verifier nodes will be low compared to e.g. Bitcoin full nodes.
+The caveat is that as transaction volume grows, verifying transactions and generating blocks will require a cluster of several machines, which will only be cost-effective for a handful of large entities. As a result, the number of verifier nodes will be low compared to e.g. Bitcoin full nodes.
 
-This should not cause any problems as long as there is at least one well-behaved verifier. A low node count makes Sybil attacks a bit more practical, but there are simple and effective defenses; see [[Criticisms#low-node-counts-mean-too-much-centralization-risk]].
+Alphacoin still retains all the benefits of decentralization, however. Censorship is impossible as long as there is one well-behaved verifier accepting transactions from any sender. A low node count makes Sybil attacks a bit more practical, but there are simple and effective defenses; see [[Criticisms#low-node-counts-mean-too-much-centralization-risk]].
 
 
 # Security
