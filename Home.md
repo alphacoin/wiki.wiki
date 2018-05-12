@@ -12,7 +12,7 @@ Alphacoin also has best-in-class security. Alphacoin makes no assumptions about 
 
 So what's the catch? The caveat is that as transaction volume grows, verifying transactions and generating blocks will require a cluster of several machines, which will only be cost-effective for a handful of large entities. As a result, the number of verifier nodes will be low compared to e.g. Bitcoin full nodes.
 
-This should not cause any problems as long as there is at least one well-behaved verifier. A low node count makes Sybil attacks a bit more practical, but there are simple and effective defenses; see [[FAQ#will-alphacoin-be-too-centralized]].
+This should not cause any problems as long as there is at least one well-behaved verifier. A low node count makes Sybil attacks a bit more practical, but there are simple and effective defenses; see [[Criticisms#low-node-counts-mean-too-much-centralization-risk]].
 
 
 # Security
